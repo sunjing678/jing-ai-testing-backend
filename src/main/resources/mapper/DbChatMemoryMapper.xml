@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shun.testing.mapper.DbChatMemoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.shun.testing.model.entity.DbChatMemory">
+            <result property="userId" column="userId" />
+            <result property="conversationId" column="conversationId" />
+            <result property="messages" column="messages" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
+            <result property="chatTitle" column="chatTitle" />
+            <result property="chatType" column="chatType" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        userId,conversationId,messages,createTime,updateTime,chatTitle,chatType;
+    </sql>
+</mapper>

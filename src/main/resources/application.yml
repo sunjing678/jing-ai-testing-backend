@@ -1,0 +1,85 @@
+# 公共配置文件
+# @author shunjing
+# @from shunjing
+spring:
+  application:
+    name: jing-testing
+  # 默认 dev 环境
+  profiles:
+    active: local
+  # 支持 swagger3
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # session 配置
+  session:
+    #  取消注释开启分布式 session（须先配置 Redis）
+    store-type: redis
+    # 30 天过期
+    timeout: 2592000
+  # 数据库配置
+  # todo 需替换配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/db_ai_testing
+    username: root
+    password: 13579
+  # todo Redis 配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+#      password: 123456
+      database: 0
+      timeout: 5000
+  # 文件上传
+  servlet:
+    multipart:
+      # 大小限制
+      max-file-size: 10MB
+  # todo 需要替换的设置
+  ai:
+    dashscope:
+      api-key: you-api-key
+      chat:
+        option:
+          model: you-model
+server:
+  address: 0.0.0.0
+  port: 8123
+  servlet:
+    context-path: /api
+    # cookie 30 天过期
+    session:
+      cookie:
+        max-age: 2592000
+# MyBatis Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete # 全局逻辑删除的实体字段名
+      logic-delete-value: 1 # 逻辑已删除值（默认为 1）
+      logic-not-delete-value: 0 # 逻辑未删除值（默认为 0）
+
+# 对象存储
+# todo 需替换配置
+cos:
+  client:
+    accessKey: your-access-key
+    secretKey: your-secret-key
+    region: your-region
+    bucket: your-bucket
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.shun.testing.controller
